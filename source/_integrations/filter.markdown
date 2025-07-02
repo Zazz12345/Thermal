@@ -89,6 +89,7 @@ sensor:
       - filter: time_simple_moving_average
         window_size: "00:05"
         precision: 2
+        update_by_time: true
 ```
 
 Filters can be chained and are applied according to the order present in the configuration file.
@@ -140,6 +141,15 @@ filters:
       required: false
       type: string
       default: last
+    update_by_time:
+      description: Controls whether the Time SMA filter updates based on time intervals
+      (`true`) or only when new data arrives (`false`). Defaults to `false` for
+      backward compatibility, but setting to `true` is recommended for more responsive
+      time-based averaging, especially when input values change infrequently. See
+      [_time_simple_moving_average_](#time-simple-moving-average) filter.
+      required: false
+      type: bool
+      default: false
     lower_bound:
       description: See [_range_](#range) filter. Lower bound for filter range.
       required: false
@@ -208,6 +218,13 @@ The Time SMA filter (`time_simple_moving_average`) is based on the paper [Algori
 The paper defines three types/versions of the Simple Moving Average (SMA): *last*, *next* and *linear*. Currently only *last* is implemented.
 
 Theta, as described in the paper, is the `window_size` parameter, and can be expressed using time notation (e.g., "00:05" for a five minutes time window).
+
+{% note %}
+By default, the Time SMA filter updates only when new data arrives. While this works
+well with frequently changing data, it can produce unexpected results when input values
+remain constant for extended periods. In general, it is recommended to set
+`update_by_time: true` for more responsive time-based averaging.
+{% endnote %}
 
 ### Range
 
