@@ -18,31 +18,53 @@ ha_integration_type: integration
 
 The **Met Office** weather {% term integration %} uses the Met Office's [DataHub API](https://www.metoffice.gov.uk/services/data/met-office-weather-datahub) for weather data.
 
+Details about the API are available in the [DataHub API documentation](https://datahub.metoffice.gov.uk/docs/f/category/site-specific/overview). The [datapoint-python](https://github.com/EJEP/datapoint-python) library is used to retrieve data.
+
 ## Prerequisites
 
 1. Register for a [Met Office DataHub](https://datahub.metoffice.gov.uk/) account.
-2. After registration, [subscribe](https://datahub.metoffice.gov.uk/profile/subscriptions) to [Site Specific Global Spot](https://datahub.metoffice.gov.uk/pricing/site-specific) dataset to obtain your API key. Free tier subscription gives 360 calls per day, which is enough for using this integration
+2. After registration, [subscribe](https://datahub.metoffice.gov.uk/profile/subscriptions) to [Site Specific Global Spot](https://datahub.metoffice.gov.uk/pricing/site-specific) dataset to obtain your API key. Free tier subscription gives 360 calls per day, which is enough to use this integration for one weather site.
 
 {% include integrations/config_flow.md %}
 
+| Option    | Description                                                |
+| :-------- | :--------------------------------------------------------- |
+| API Key   | API Key for MetOffice DataHub                              |
+| Latitude  | Latitude of the location, defaults to your home latitude   |
+| Longitude | Longitude of the location, defaults to your home longitude |
+
 ## Entities
 
-This integration creates a number of weather entities for each entry created in the configuration by location: one weather entity with a summary and a forecast (daily, hourly, and twice-daily), and sensor entities for individual reporting on each of the individual measurements. Note that only some of the sensor entities flagged below are enabled by default, so your system isn't overrun on initial configuration.
+### Weather
 
-The available sensor entities:
+| Entity ID                 | Description                                                                                       |
+| :------------------------ | :------------------------------------------------------------------------------------------------ |
+| `weather.<location name>` | Main weather entity for the given location. Daily, hourly and twice-daily forecasts are available |
 
-- "feels like" temperature
-- humidity
-- probability of precipitation
-- station name
-- temperature
-- UV index
-- visibility
-- weather
-- wind direction
-- wind gust
-- wind speed
+### Sensor
 
-Only probability of precipitation, temperature, weather and wind speed are enabled by default.
+Separate sensors are created for each of the following weather conditions:
 
-Details about the API are available in the [DataHub API documentation](https://datahub.metoffice.gov.uk/docs/f/category/site-specific/overview). The [datapoint-python](https://github.com/EJEP/datapoint-python) library is used to retrieve data.
+| Condition                | Description                                                                                                                     | Enabled by default |
+| :----------------------- | :------------------------------------------------------------------------------------------------------------------------------ | ------------------ |
+| `weather`                | [Weather condition](https://developers.home-assistant.io/docs/core/entity/weather/#recommended-values-for-state-and-condition). | Yes                |
+| `temperature`            | Temperature, ºC.                                                                                                                | Yes                |
+| `feels_like_temperature` | Temperature accounting for the human perception of weather, ºC.                                                                 | No                 |
+| `humidity`               | Relative humidity, %.                                                                                                           | No                 |
+| `wind_speed`             | Wind speed, m/s.                                                                                                                | Yes                |
+| `wind_gust`              | Wind gust speed, m/s.                                                                                                           | No                 |
+| `wind_direction`         | Wind direction, degrees.                                                                                                        | No                 |
+| `visibility`             | Visibility distance in meters.                                                                                                  | No                 |
+| `uv`                     | UV index.                                                                                                                       | No                 |
+| `precipitation`          | Probability of precipitation, %.                                                                                                | Yes                |
+| `name`                   | Name of the weather station.                                                                                                    | No                 |
+
+Entity IDs follow the format:
+
+`sensor.<location name>_<condition>`
+
+## Removing the integration
+
+This integration follows standard integration removal.
+
+{% include integrations/remove_device_service.md %}
