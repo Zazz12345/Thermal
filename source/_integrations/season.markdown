@@ -31,4 +31,6 @@ All information about how the seasons work was taken from Wikipedia:
 - [https://en.wikipedia.org/wiki/Equinox](https://en.wikipedia.org/wiki/Equinox)
 - [https://en.wikipedia.org/wiki/Solstice](https://en.wikipedia.org/wiki/Solstice)
 
-To cut a long read short, Astronomical gives seasons based on the shortest/longest day and equinoxes. So in the Northern Hemisphere spring starts on 20 March. Meteorological gives seasons based on months so in the Northern Hemisphere spring starts on 1 March.
+Astronomical seasons change on solstices and equinoxes. For example, the June solstice in 2025 occurs on June 21 at 02:42 UTC, marking the beginning of Summer in the Northern Hemisphere and Winter in the Southern Hemisphere.
+
+Meteorological seasons change at the beginning of a calendar month. Each year, at midnight local time on June 1, Summer begins in the Northern Hemisphere and Winter begins in the Southern Hemisphere.
