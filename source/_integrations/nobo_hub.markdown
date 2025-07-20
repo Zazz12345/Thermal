@@ -26,61 +26,67 @@ on the back of the hub. If the hub is on a different network than Home Assistant
 
 {% include integrations/config_flow.md %}
 
-# Heaters
+## Heaters
 
-Each zone containing floor or wall mounted heaters is represented as an HVAC entity. Adding and removing zones
-and heaters must be done using the Nobø Energy mobile app. 
+Each zone containing floor- or wall-mounted heaters is represented as an HVAC entity. Adding and removing zones
+and heaters must be done using the Nobø Energy mobile app.
 
-## Operation modes
+### Temperature control
 
-Currently, you can see and change operation and preset for zones and set eco/comfort temperatures if you have
-a thermostat that supports remote control of the temperature settings.
+Remote-controllable temperature presets differ between Nobø heaters (and other receivers). While some let you control both the **Eco** and **Comfort** presets from the hub, others only let you control **Eco**, with **Comfort** temperature set on the heater itself. Others again do not support remote control of the temperature presets at all.
 
-The possible operation modes are as follows:
+The HVAC entity for each zone only exposes temperature controls for presets that receivers in the zone support controlling from the hub:
 
-- "Auto" - In this mode, the zone is in the default setting and preset shows which state the zone is in right now
+- If any receiver in the zone supports remote control of both **Eco** and **Comfort**, the HVAC entity lets you set a temperature range where the low temperature is **Eco** and high is **Comfort**.
+- If receivers in the zone only support remote control of **Eco**, the HVAC entity lets you set a single target temperature.
+- If no receivers in the zone support remote control of temperature, the HVAC entity does not expose any temperature controls.
+
+### Operation modes
+
+You can see and change **operation mode** and **preset** for zones. The possible operation modes are as follows:
+
+- "Auto" - In this mode, the zone is in the default setting and the preset shows which state the zone is in right now
   (according to calendar setup).
 - "Heat" - In this mode the zone is overridden and in the state selected by the preset ("Away", "Eco"
   or "Comfort").
 
 This can be utilized the following ways:
 
-- Changing preset to "Away", "Eco", or "Comfort" will automatically change operation mode to "Heat".
-- Changing preset to none will automatically change operation to "Auto" and update preset.
-- Changing operation to "Auto" will automatically update preset.
-- Changing operation to "Heat" will set preset to "Comfort".
+- Changing the preset to "Away", "Eco", or "Comfort" will automatically change the operation mode to "Heat".
+- Changing the preset to none will automatically change the operation mode to "Auto" and update the preset.
+- Changing the operation mode to "Auto" will automatically update the preset.
+- Changing the operation mode to "Heat" will set the preset to "Comfort".
 
-### Preset override duration
+#### Preset override duration
 
 By default, all overrides (when operation is not in "Auto" mode) are constant. It is possible to change this
 to let overrides end when the week profile changes next (same as duration "Now" in the Nobø Energy mobile app)
 in the integration configuration.
 
-### Week profiles
+#### Week profiles
 
 The week profiles are retrieved from the hub. It is possible to change the current week profile for a zone
 using a selector. Week profiles must be created and edited using the Nobø Energy mobile app.
 
-### No preset "Off"
+#### No preset "Off"
 
-Nobø heaters do not support preset "Off". This is not a limitation of the integration, but a safety mechanism in the
-Nobø system (perhaps related to frozen pipes due to frost in Nordic regions). 
-"Away" temperature is fixed to 7°C and cannot be altered. On/off receivers will be off when the zone is in "Away" status.
+Nobø heaters do not support preset "Off". This is not a limitation of the integration, but a safety mechanism in the Nobø system to avoid frost damage.
+The "Away" temperature preset is fixed to 7°C and cannot be altered. Note that certain receivers (e.g. power plugs) that only support on/off will be off when the zone preset is set to "Away".
 
-To turn heaters completely off, follow these steps (this is a workaround solution): 
-1. In the Nobø Energy mobile app, create a week profile.
-    - In this profile, set all days to state off. 
-2. To turn a zone off, select this week profile for the zone. 
+To completely turn off heaters, follow these workaround steps:
+
+1. In the Nobø Energy mobile app, create a week profile and set all days to state **Off**.
+2. To turn a zone off, select this week profile for the zone.
 3. To turn a zone on again, switch to the normal week profile for the zone.
 
 For more information, see the [Nobø Ecohub manual](https://help.nobo.no/en/user-manual/before-you-start/what-is-a-weekly-program/).
 
-## Global override
+### Global override
 
-To override all zones to a given preset (except the zones configured to not respect global override), use the global
-override selector. Global override duration respects the same configuration as preset override duration.  
+To override all zones to a given preset (except for zones configured to ignore the global override), use the global override selector.
+Global override duration respects the same configuration as preset override duration.
 
-# Nobø Switch
+## Nobø Switch
 
 Each Nobø Switch (SW4) is represented as a temperature sensor. If a switch is linked to a zone, the temperature is
 also available as the current temperature of the HVAC entity.
