@@ -6,78 +6,54 @@ ha_category:
 ha_iot_class: Cloud Polling
 ha_release: 0.57
 ha_codeowners:
+  - '@heindrichpaul'
   - '@YarmoM'
 ha_domain: nederlandse_spoorwegen
 ha_platforms:
   - sensor
 ha_integration_type: integration
-related:
-  - docs: /docs/configuration/
-    title: Configuration file
-ha_quality_scale: legacy
+ha_quality_scale: silver
 ---
 
-This {% term integration %} will provide you with time table information of the [Nederlandse Spoorwegen](https://www.ns.nl/) train service in the Netherlands.
+The **Nederlandse Spoorwegen (NS)** {% term integration %} provides real-time timetable information for [Nederlandse Spoorwegen](https://www.ns.nl/) (NS), the Dutch national railway, directly in Home Assistant.
 
-To obtain an API key, create an account on the [NS API-Portaal](https://apiportal.ns.nl/) and obtain an API key for the `Reisinformatie` API which is part of the `Ns-App` product.
+## Prerequisites
 
-The `nederlandse_spoorwegen` {% term integration %} can be configured using your {% term "`configuration.yaml`" %} file.
-{% include integrations/restart_ha_after_config_inclusion.md %}
+To use this integration, you need an API key and station codes.
 
-```yaml
-# Example configuration.yaml entry
-sensor:
-- platform: nederlandse_spoorwegen
-  api_key: NS_API_KEY
-  routes:
-    - name: Rotterdam-Amsterdam
-      from: Rtd
-      to: Asd
-    - name: Groningen-Zwolle-Maastricht
-      from: Gn
-      to: Mt
-      via: Zl
-    - name: "AlmereBuiten-Duivendrecht-the-08h06m-train"
-      from: Almb
-      to: Dvd
-      time: "08:06:00"
-```
+### Obtaining an API Key
 
-{% configuration %}
+To use this integration, you need an API key from NS:
+
+1. Create an account on the [NS API Portal](https://apiportal.ns.nl/).
+2. Request an API key for the `Reisinformatie` API, which is part of the `Ns-App` product.
+
+### Finding station codes
+
+Station codes are required. You can look them up in the [list of railway stations in the Netherlands](https://nl.wikipedia.org/wiki/Lijst_van_spoorwegstations_in_Nederland).
+
+{% include integrations/config_flow.md %}
+
+1. Enter your NS API key when prompted.
+2. Add one or more train routes by specifying the departure station, arrival station, and optionally a via station.
+3. Save your configuration. The integration will create sensors for each route.
+
+You can edit, add, or remove routes at any time using the integration's options flow in the UI. If your API key changes or expires, use the reauthentication flow to update it. For other configuration changes, use the reconfiguration flow, both without removing your integration.
+
+{% configuration_basic %}
 api_key:
-  description: The API key provided by the Nederlandse Spoorwegen.
-  required: true
-  type: string
-routes:
-  description: List of travel routes.
-  required: false
-  type: list
-  keys:
-    name:
-      description: Name of the route.
-      required: true
-      type: string
-    from:
-      description: The departure station.
-      required: true
-      type: string
-    to:
-      description: The arrival station.
-      required: true
-      type: string
-    via:
-      description: A station the route needs to pass through.
-      required: false
-      type: string
-    time:
-      description: Optional time to search for a specific train.
-      required: false
-      type: time
-{% endconfiguration %}
+    description: "API key obtained from the NS API Portal."
+from:
+    description: "Departure station code (for example `Rtd`)."
+to:
+    description: "Arrival station code (for example `Asd`)."
+via:
+    description: "Optional intermediate station code."
+name:
+    description: "A descriptive name for this route."
+{% endconfiguration_basic %}
 
-### Station codes
 
-Station codes must be used and can be looked up [here](https://nl.wikipedia.org/wiki/Lijst_van_spoorwegstations_in_Nederland).
 
 ### Searching a specific train vs. the next train
 
@@ -92,4 +68,12 @@ Outside this window, the route sensor's state is `unknown`.
 The window is from half an hour before the chosen time until half an hour after the chosen time.
 In this way, you can have multiple routes with specific trains before hitting the FUP threshold for using NS API.
 
-The data are coming from [Nederlandse Spoorwegen](https://www.ns.nl/).
+### Data source
+
+Data is provided by [Nederlandse Spoorwegen](https://www.ns.nl/).
+
+## Removing the integration
+
+This integration follows standard integration removal.
+
+{% include integrations/remove_device_service.md %}
