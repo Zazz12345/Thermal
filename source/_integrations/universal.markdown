@@ -103,6 +103,10 @@ unique_id:
   description: A unique identifier for this entity. Needs to be unique within the `media_player` platform.
   required: false
   type: string
+process_media_id:
+  description: Enable rewriting of media source URLs for children or custom commands expecting URLs accessible from outside Home Assistant (default false).
+  required: false
+  type: boolean
 {% endconfiguration %}
 
 The universal media player will primarily imitate one of its `children`. The universal media player will control the first child on the list that is active (not idle/off). The universal media player will also inherit its state from the first active child if a `state_template` is not provided. Entities in the `children:` list must be media players, but the state template can contain any {% term entity %}.
@@ -118,6 +122,8 @@ When providing `select_source` as a command, it is recommended to also provide t
 When using `state_template`, if you use a template that depends on the current time it is recommended to use `now()`. Using `now()` will cause templates to be refreshed at the start of every new minute. For more information see the [time](/docs/configuration/templating/#time) section in the template documentation.
 
 The `browse_media_entity` parameter allows you to specify which media player will be used in media browser.
+
+When `process_media_id` is set to true, at the start of every `play_media` action `media_content_id` parameters containing `media-source:` URLs will be converted into external URLs with short-lived tokens. This rewritten `media_content_id` will be passed to either the custom `play_media` command or child media players, enabling these to play content from Home Assistant media sources without dedicated support. Additionally, media browsing support is automatically enabled to advertise that the player can handle media sources, but can still be overridden by the `browse_media_entity` parameter.
 
 ## Usage examples
 
