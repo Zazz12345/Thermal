@@ -17,7 +17,7 @@ ha_integration_type: integration
 ha_quality_scale: bronze
 ---
 
-The **Airpatrol** {% term integration %} allows you to control air conditioning units that can be controlled through  [Airpatrol](https://www.airpatrol.com/) into Home Assistant.
+The **Airpatrol** {% term integration %} allows you to control air conditioning units through [Airpatrol](https://www.airpatrol.com/) devices in Home Assistant.
 
 ## Prerequisites
 
@@ -33,7 +33,7 @@ Your Airpatrol WiFi unit must be configured via the native Airpatrol application
 
 The integration will create a climate entity for each air conditioning system found. The climate entity allows you to control:
 
-- **HVAC Mode**: Set the operation mode (off, heat, cool)
+- **HVAC Mode**: Set the operation mode, such as  off, heat and cool
 - **Target Temperature**: Set the desired temperature for heating or cooling
 - **Fan Mode**: Control the fan speed if supported by your system
 
@@ -42,7 +42,7 @@ The integration will create a climate entity for each air conditioning system fo
 The integration provides various sensors to monitor your air conditioning system:
 
 - **Current Temperature**: The current room temperature
-- **Humidity**: Current humidity level (if supported)
+- **Humidity**: Current humidity level if supported by your device
 
 ## Configuration
 
