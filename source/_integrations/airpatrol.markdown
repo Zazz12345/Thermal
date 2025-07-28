@@ -22,7 +22,7 @@ The **Airpatrol** {% term integration %} allows you to control air conditioning 
 ## Prerequisites
 
 {% important %}
-Your Airpatrol WiFi unit must be configured via the native Airpatrol application prior to being discoverable in the integration. This includes setting up the WiFi connection and any initial device configuration.
+Your Airpatrol WiFi unit must be configured via the native Airpatrol application prior to being discoverable in the integration. This includes setting up the Wi-Fi connection and any initial device configuration.
 {% endimportant %}
 
 {% include integrations/config_flow.md %}
