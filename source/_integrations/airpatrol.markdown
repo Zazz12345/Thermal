@@ -34,7 +34,7 @@ Password:
     description: The password to your account with the Airpatrol application
 {% endconfiguration_basic %}
 
-## Entities
+## Supported functionality
 
 ### Climate
 
