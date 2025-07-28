@@ -48,7 +48,7 @@ The integration will create a climate entity for each air conditioning system fo
 
 The integration provides various sensors to monitor your air conditioning system:
 
-- **Current Temperature**: The current room temperature.
+- **Current temperature**: The current room temperature.
 - **Humidity**: Current humidity level (if supported by your device).
 
 ## Known limitations
