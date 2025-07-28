@@ -27,6 +27,13 @@ Your Airpatrol WiFi unit must be configured via the native Airpatrol application
 
 {% include integrations/config_flow.md %}
 
+{% configuration_basic %}
+Email:
+    description: The email to your account with the Airpatrol application
+Password:
+    description: The password to your account with the Airpatrol application
+{% endconfiguration_basic %}
+
 ## Entities
 
 ### Climate
@@ -43,15 +50,6 @@ The integration provides various sensors to monitor your air conditioning system
 
 - **Current Temperature**: The current room temperature
 - **Humidity**: Current humidity level if supported by your device
-
-## Configuration
-
-{% configuration_basic %}
-Email:
-    description: The email to your account with the Airpatrol application
-Password:
-    description: The password to your account with the Airpatrol application
-{% endconfiguration_basic %}
 
 
 ### Limited functionality
