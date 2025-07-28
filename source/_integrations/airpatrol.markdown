@@ -40,9 +40,9 @@ Password:
 
 The integration will create a climate entity for each air conditioning system found. The climate entity allows you to control:
 
-- **HVAC Mode**: Set the operation mode, such as off, heat, and cool.
-- **Target Temperature**: Set the desired temperature for heating or cooling.
-- **Fan Mode**: Control the fan speed (if supported by your system).
+- **HVAC mode**: Set the operation mode, such as off, heat, and cool.
+- **Target temperature**: Set the desired temperature for heating or cooling.
+- **Fan mode**: Control the fan speed (if supported by your system).
 
 ### Sensor
 
@@ -52,7 +52,11 @@ The integration provides various sensors to monitor your air conditioning system
 - **Humidity**: Current humidity level (if supported by your device).
 
 
-### Limited functionality
+## Known limitations
 
 Some features may not be available depending on your specific Airpatrol model and firmware version. Check the Airpatrol documentation for your specific device to understand available features. This integration has only been tested with **Airpatrol WiFi v5**.
+## Removing the integration
 
+This integration follows standard integration removal, no extra steps are required.
+
+{% include integrations/remove_device_service.md %}
