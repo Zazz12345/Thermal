@@ -51,10 +51,10 @@ The integration provides various sensors to monitor your air conditioning system
 - **Current Temperature**: The current room temperature.
 - **Humidity**: Current humidity level (if supported by your device).
 
-
 ## Known limitations
 
 Some features may not be available depending on your specific Airpatrol model and firmware version. Check the Airpatrol documentation for your specific device to understand available features. This integration has only been tested with **Airpatrol WiFi v5**.
+
 ## Removing the integration
 
 This integration follows standard integration removal, no extra steps are required.
