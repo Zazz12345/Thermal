@@ -54,5 +54,5 @@ The integration provides various sensors to monitor your air conditioning system
 
 ### Limited functionality
 
-Some features may not be available depending on your specific Airpatrol model and firmware version. Check the Airpatrol documentation for your specific device to understand available features. This integration has only been tested with **Airpatrol Wifi v5**.
+Some features may not be available depending on your specific Airpatrol model and firmware version. Check the Airpatrol documentation for your specific device to understand available features. This integration has only been tested with **Airpatrol WiFi v5**.
 
