@@ -29,9 +29,9 @@ Your Airpatrol WiFi unit must be configured via the native Airpatrol application
 
 {% configuration_basic %}
 Email:
-    description: The email to your account with the Airpatrol application
+    description: The email to your account with the Airpatrol application.
 Password:
-    description: The password to your account with the Airpatrol application
+    description: The password to your account with the Airpatrol application.
 {% endconfiguration_basic %}
 
 ## Supported functionality
@@ -40,16 +40,16 @@ Password:
 
 The integration will create a climate entity for each air conditioning system found. The climate entity allows you to control:
 
-- **HVAC Mode**: Set the operation mode, such as  off, heat and cool
-- **Target Temperature**: Set the desired temperature for heating or cooling
-- **Fan Mode**: Control the fan speed if supported by your system
+- **HVAC Mode**: Set the operation mode, such as off, heat, and cool.
+- **Target Temperature**: Set the desired temperature for heating or cooling.
+- **Fan Mode**: Control the fan speed (if supported by your system).
 
 ### Sensor
 
 The integration provides various sensors to monitor your air conditioning system:
 
-- **Current Temperature**: The current room temperature
-- **Humidity**: Current humidity level if supported by your device
+- **Current Temperature**: The current room temperature.
+- **Humidity**: Current humidity level (if supported by your device).
 
 
 ### Limited functionality
