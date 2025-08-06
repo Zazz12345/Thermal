@@ -90,3 +90,22 @@ The Blue Current integration provides the following switches:
   - When enabled, visitors can't make use of the charge point. Only linked charging cards are allowed.
 - Toggle charge point block
   - Enables or disables a charge point.
+
+## Triggers
+The following triggers are available for automations:
+
+### Charge point triggers
+Triggers for when the charge point status changes to:
+* available
+* charging
+* unavailable
+* error
+* offline
+
+### Vehicle triggers
+Triggers for when the vehicle status changes to:
+* standby
+* vehicle_detected
+* ready
+* no_power
+* vehicle_error
