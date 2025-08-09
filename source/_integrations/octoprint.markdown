@@ -87,6 +87,14 @@ The OctoPrint integration provides the following buttons:
 - Shutdown System
 - Stop Job
 
+## Service
+
+The OctoPrint integration provides the following services, which may be invoked from automation, scripts, or as a button interaction.
+
+- Connect to printer
+- Set bed temperature
+- Set tool temperature
+
 ## Troubleshooting
 
 ### Device is already configured for a second instance
